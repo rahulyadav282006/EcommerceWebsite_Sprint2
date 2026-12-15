@@ -1,31 +1,31 @@
-# E-Commerce Website — Sprint-2 (Java, TestNG & Manual Testing)
+# E-Commerce Website — Sprint-2 (Java, OOPs, TestNG & Manual Testing)
 
-![Java](https://img.shields.io/badge/Java-11-orange)
-![Maven](https://img.shields.io/badge/Build-Apache%20Maven-blue)
-![TestNG](https://img.shields.io/badge/Testing-TestNG%207.10.2-green)
-![Tests](https://img.shields.io/badge/Tests%20Passing-19%2F19-brightgreen)
+![Java](https://shields.io)
+![Maven](https://shields.io)
+![TestNG](https://shields.io)
+![Tests](https://shields.io)
 
-A structured **Sprint-2 Quality Assurance & Test Automation** project built using **Core Java**, **Apache Maven**, **TestNG**, and **Manual Testing Documentation**. The project validates core business workflows across five key e-commerce modules—**Registration**, **Login**, **Products**, **Payment**, and **Logout**—applying Object-Oriented Programming (OOP) principles alongside comprehensive manual test artifacts.
+A structured **Sprint-2 Quality Assurance & Test Automation** project built using **Core Java**, **Apache Maven**, **TestNG**, and **Manual Testing Documentation**. The project validates core business workflows across five key e-commerce modules—**Registration**, **Login**, **Products**, **Payment**, and **Logout**—applying Object-Oriented Programming (OOP) principles alongside comprehensive manual test cases and bug reporting.
 
 ---
 
 ## Key Modules Covered
 
-| Module | Automated Service & Tests | Functional Scope |
+| Module | Service & Test Classes | Functional Scope |
 | :--- | :--- | :--- |
-| **1. Registration** | `RegistrationService.java` / `RegistrationTest.java` | Mandatory field checks, email format validation, duplicate email detection (via loop), minimum password length, and password confirmation matching. |
-| **2. Login** | `LoginService.java` / `LoginTest.java` | Iterative credential lookup using `ArrayList` and `for-each` loop, empty input rejection, unregistered email handling, wrong password checks, and session state tracking. |
-| **3. Products** | `ProductService.java` / `ProductsTest.java` | Encapsulated catalog display, case-insensitive product search, unavailable product handling, and shopping cart item/total price calculation. |
-| **4. Payment** | `PaymentService.java` / `PaymentTest.java` | Authenticated checkout enforcement, empty cart rejection, payment method validation, and successful payment confirmation. |
-| **5. Logout** | `LogoutService.java` / `LogoutTest.java` | Active session termination, unauthenticated logout rejection, and post-logout protected route redirection. |
+| **1. Registration** | `RegistrationService.java` / `RegistrationTest.java` | Mandatory field validation, email format checks, duplicate email detection (via `for-each` loop), minimum password length, and password confirmation matching using `User` POJO. |
+| **2. Login** | `LoginService.java` / `LoginTest.java` | Iterative credential lookup using `ArrayList<User>` and a `for-each` loop, blank input rejection, unregistered email handling, wrong password checks, and session state tracking. |
+| **3. Products** | `ProductService.java` / `ProductsTest.java` | Encapsulated `Product` catalog display, case-insensitive product search, unavailable product validation, and shopping cart item/total price calculation. |
+| **4. Payment** | `PaymentService.java` / `PaymentTest.java` | Encapsulated `Payment` POJO validation enforcing authenticated checkout, non-empty cart verification, valid payment method check, and transaction approval. |
+| **5. Logout** | `LogoutService.java` / `LogoutTest.java` | Active session termination, unauthenticated logout rejection, and post-logout protected page redirection. |
 
 ---
 
 ## OOPs Design & Architecture
 
-* **Abstraction (`BaseService.java`):** Defines the abstract contract `getModuleName()` enforced across all module services and centralizes reusable defensive validation (`isNullOrEmpty(String)`).
-* **Encapsulation (`User.java`, `Product.java`, & Service Classes):** Protects entity attributes and internal module state (`private` fields, lists, cart totals, and session flags) behind controlled constructors, getters/setters, and public service methods.
-* **Inheritance & Modularity:** All five service classes extend `BaseService`, separating domain models (`com.ecommerce.models`), business logic (`com.ecommerce.services`), and test suites (`com.ecommerce.tests`).
+* **Abstraction (`BaseService.java`):** Defines the abstract contract `getModuleName()` enforced across all five service classes and centralizes reusable defensive validation (`isNullOrEmpty(String)`).
+* **Encapsulation (`User.java`, `Product.java`, `Payment.java` & Service Classes):** Protects entity attributes and internal module state (`private` fields, collections, cart totals, and session flags) behind controlled constructors, getters/setters, and public service methods.
+* **Inheritance & Modularity:** All five service classes extend `BaseService`, cleanly separating domain models (`com.ecommerce.models`), business logic (`com.ecommerce.services`), and automated test suites (`com.ecommerce.tests`).
 
 ---
 
@@ -38,7 +38,7 @@ ecommerce-sprint2/
 ├── README.md
 ├── docs/
 │   ├── Ecommerce_Sprint2_Manual_Testing_Documentation.xlsx
-│   └── Ecommerce_Sprint2_Project_Documentation.pdf
+│   └── Ecommerce_Sprint2_Project_Documentation.docx
 └── src/
     ├── main/
     │   └── java/
@@ -47,6 +47,7 @@ ecommerce-sprint2/
     │               ├── base/
     │               │   └── BaseService.java
     │               ├── models/
+    │               │   ├── Payment.java
     │               │   ├── Product.java
     │               │   └── User.java
     │               └── services/
@@ -78,7 +79,7 @@ ecommerce-sprint2/
 ### How to Run the Automated Test Suite
 1. Clone this repository:
    ```bash
-   git clone https://github.com/<your-username>/ecommerce-sprint2.git
+   git clone https://github.com<your-username>/ecommerce-sprint2.git
    cd ecommerce-sprint2
    ```
 2. Run all TestNG tests using Maven:
@@ -124,5 +125,5 @@ BUILD SUCCESS
 ## Manual Testing & Project Documentation
 
 All QA documentation deliverables are stored inside the [`docs/`](docs/) directory:
-* **[`Ecommerce_Sprint2_Manual_Testing_Documentation.xlsx`](docs/Ecommerce_Sprint2_Manual_Testing_Documentation.xlsx):** Includes the **Sprint-2 Test Plan**, **20 Manual Test Cases** (`TC_REG_01`–`TC_LGT_03`) with full automation traceability, and a **Defect/Bug Report** log.
-* **[`Ecommerce_Sprint2_Project_Documentation.pdf`](docs/Ecommerce_Sprint2_Project_Documentation.pdf):** Complete 15-section technical report covering system architecture, OOPs design, module specifications, validation logic, and test execution summaries.
+* **[`Ecommerce_Sprint2_Manual_Testing_Documentation.xlsx`](docs/Ecommerce_Sprint2_Manual_Testing_Documentation.xlsx):** Contains the **Sprint-2 Test Plan**, **Manual Test Cases**, and **Bug Report** tracking log.
+* **[`Ecommerce_Sprint2_Project_Documentation.docx`](docs/Ecommerce_Sprint2_Project_Documentation.docx):** Complete 15-section project report covering system architecture, OOPs design, module specifications, validation logic, automated TestNG results, and manual testing/bug report summaries.
